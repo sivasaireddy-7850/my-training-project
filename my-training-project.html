@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Forgot Password</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body { font-family: Arial; background:#f4f6f8; text-align:center; }
+
+.box {
+  background:#fff;
+  max-width:350px;
+  margin:60px auto;
+  padding:20px;
+  border-radius:10px;
+}
+
+input, button {
+  width:90%;
+  padding:10px;
+  margin:8px;
+}
+
+button {
+  background:#007bff;
+  color:white;
+  border:none;
+}
+
+a {
+  text-decoration:none;
+  color:#007bff;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Forgot Password</h2>
+
+<input id="user" placeholder="Enter Email or Phone">
+
+<button onclick="resetPassword()">Reset Password</button>
+
+<p id="msg"></p>
+
+<br>
+
+<!-- ✅ Back to Login Link -->
+<a href="forgot-password.html">Forgot Password?</a>
+
+</div>
+
+<script>
+
+function generatePassword(length = 8) {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+  let pass = "";
+  for (let i = 0; i < length; i++) {
+    pass += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return pass;
+}
+
+function resetPassword() {
+
+  const today = new Date().toDateString();
+  const lastReset = localStorage.getItem("resetDate");
+
+  if (lastReset === today) {
+    document.getElementById("msg").innerText =
+      "You can use this option only one time per day.";
+    return;
+  }
+
+  const newPassword = generatePassword();
+
+  localStorage.setItem("resetDate", today);
+
+  document.getElementById("msg").innerText =
+    "Your new password is: " + newPassword;
+}
+
+</script>
+
+</body>
+</html>
